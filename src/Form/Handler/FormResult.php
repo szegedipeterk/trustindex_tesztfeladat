@@ -8,6 +8,7 @@ class FormResult
 {
     public function __construct(
         public readonly bool $success,
-        public readonly ?FormInterface $form = null
-    ) {}
+        public readonly ?FormInterface $form = null,
+    ) {
+    }
 }

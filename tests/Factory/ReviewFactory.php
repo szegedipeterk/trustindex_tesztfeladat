@@ -12,7 +12,7 @@ class ReviewFactory
 
     private static function faker(): Generator
     {
-        if (self::$faker === null) {
+        if (null === self::$faker) {
             self::$faker = FakerFactory::create('hu_HU');
         }
 
@@ -22,7 +22,7 @@ class ReviewFactory
     public static function create(
         string $company = 'Default Company',
         int $rating = 5,
-        ?string $email = null
+        ?string $email = null,
     ): Review {
         $faker = self::faker();
 

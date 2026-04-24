@@ -6,15 +6,15 @@ use App\Entity\Review;
 use App\Form\ReviewType;
 use App\Service\ReviewService;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 class ReviewFormHandler
 {
     public function __construct(
         private readonly FormFactoryInterface $formFactory,
-        private readonly ReviewService $reviewService
-    ) {}
+        private readonly ReviewService $reviewService,
+    ) {
+    }
 
     public function handle(Request $request): FormResult
     {

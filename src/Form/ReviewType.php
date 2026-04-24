@@ -29,7 +29,6 @@ class ReviewType extends AbstractType
             ])
             ->add('reviewText', TextareaType::class, ['label' => 'Vélemény'])
             ->add('authorEmail', EmailType::class, ['label' => 'E-mail címed']);
-        ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void

@@ -2,7 +2,6 @@
 
 namespace App\Tests\Controller;
 
-use App\Entity\Review;
 use App\Form\ReviewType;
 use App\Repository\ReviewRepository;
 use App\Tests\Factory\ReviewFactory;

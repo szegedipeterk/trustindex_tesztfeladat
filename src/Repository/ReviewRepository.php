@@ -24,7 +24,7 @@ class ReviewRepository extends ServiceEntityRepository
 
         if ($searchTerm) {
             $qb->andWhere('r.companyName LIKE :term')
-                ->setParameter('term', '%' . $searchTerm . '%');
+                ->setParameter('term', '%'.$searchTerm.'%');
         }
 
         return $qb->getQuery();
@@ -39,7 +39,7 @@ class ReviewRepository extends ServiceEntityRepository
 
         if ($searchTerm) {
             $qb->andWhere('r.companyName LIKE :term')
-                ->setParameter('term', '%' . $searchTerm . '%');
+                ->setParameter('term', '%'.$searchTerm.'%');
         }
 
         return $qb->getQuery();

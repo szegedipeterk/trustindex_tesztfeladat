@@ -4,13 +4,13 @@ namespace App\Command;
 
 use App\Entity\Review;
 use Doctrine\ORM\EntityManagerInterface;
+use Faker\Factory;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Faker\Factory;
 
 #[AsCommand(
     name: 'app:generate-reviews',
@@ -40,18 +40,19 @@ class GenerateReviewsCommand extends Command
 
         if ($count <= 0) {
             $io->error('Kérlek, adj meg egy 0-nál nagyobb számot!');
+
             return Command::FAILURE;
         }
 
-        $companyCount = max(3, (int)($count * 0.1));
+        $companyCount = max(3, (int) ($count * 0.1));
         $companies = [];
-        for ($i = 0; $i < $companyCount; $i++) {
+        for ($i = 0; $i < $companyCount; ++$i) {
             $companies[] = $faker->company();
         }
 
         $io->progressStart($count);
 
-        for ($i = 1; $i <= $count; $i++) {
+        for ($i = 1; $i <= $count; ++$i) {
             $review = new Review();
             $review->setCompanyName($companies[array_rand($companies)]);
             $review->setRating($faker->numberBetween(1, 5));

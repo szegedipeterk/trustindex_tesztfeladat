@@ -4,7 +4,6 @@ namespace App\Controller;
 
 use App\Entity\Review;
 use App\Form\Handler\ReviewFormHandler;
-use App\Form\ReviewType;
 use App\Service\ReviewService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
