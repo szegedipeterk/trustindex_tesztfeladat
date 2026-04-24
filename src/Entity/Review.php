@@ -11,10 +11,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 class Review
 {
-    /**
-     * Technikai mezők: Modern PHP 8.4 Asymmetric Visibility.
-     * Bárki olvashatja ($review->id), de csak a Doctrine/Entity írhatja.
-     */
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

@@ -5,7 +5,7 @@
 .main-content { background: #f8f9fa; min-height: 100vh; padding: 30px; }
 .card { border: none; border-radius: 10px; }
 .star {
-    color: #d1d5db; /* szürke alap */
+    color: #d1d5db;
     transition: transform 0.15s ease, color 0.15s ease;
 }
 
@@ -14,5 +14,5 @@
 }
 
 .star.active-star {
-    color: #f5b301; /* arany */
+    color: #f5b301;
 }

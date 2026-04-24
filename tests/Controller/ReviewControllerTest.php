@@ -78,7 +78,6 @@ final class ReviewControllerTest extends WebTestCase
             self::assertFalse($form->isValid());
         }
 
-        // missing rating
         $form = $formFactory->create(ReviewType::class);
         $form->submit([
             'companyName' => 'Trustindex',
@@ -112,7 +111,6 @@ final class ReviewControllerTest extends WebTestCase
             self::assertFalse($form->isValid());
         }
 
-        // missing email
         $form = $formFactory->create(ReviewType::class);
         $form->submit([
             'companyName' => 'Trustindex',
