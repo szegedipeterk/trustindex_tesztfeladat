@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cégstatisztikák{% endblock %}
+
+{% block body %}
+    <div class="mb-4">
+        <h2 class="fw-bold">Összesített cégstatisztikák</h2>
+        <p class="text-muted">Az értékelések alapján számított átlagok.</p>
+    </div>
+
+    {% include 'shared/_search.html.twig' with {
+        action: path('app_company_stats'),
+        searchTerm: searchTerm,
+        placeholder: 'Cég keresése a statisztikában...',
+        buttonText: 'Szűrés'
+    } %}
+
+    {% include 'company/partials/_stats_table.html.twig' %}
+
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(stats, '@KnpPaginator/Pagination/bootstrap_v5_pagination.html.twig') }}
+    </div>
+{% endblock %}

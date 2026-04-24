@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ companyName }} - Vélemények{% endblock %}
+
+{% block body %}
+    <div class="mb-4">
+        <a href="{{ path('app_company_stats') }}" class="text-decoration-none">← Vissza a statisztikákhoz</a>
+        <h2 class="fw-bold mt-3">{{ companyName }}</h2>
+        <p class="text-muted">Az összes beérkezett értékelés a cégre.</p>
+    </div>
+
+    {% include 'review/partials/_reviews_table.html.twig' with {'reviews': reviews} %}
+
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(reviews, '@KnpPaginator/Pagination/bootstrap_v5_pagination.html.twig') }}
+    </div>
+{% endblock %}

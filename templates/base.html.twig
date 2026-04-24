@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Trustindex Review System{% endblock %}</title>
+
+    {# Bootstrap CSS #}
+    <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
+
+
+    {# Saját kiszervezett CSS #}
+    <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark d-md-none shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand text-primary fw-bold" href="{{ path('app_home') }}">ReviewApp</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mobileMenu">
+            <ul class="navbar-nav pt-2">
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">🏠 Kezdőlap</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'app_review_index' ? 'active' }}" href="{{ path('app_review_index') }}">💬 Vélemények</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'app_company_stats' ? 'active' }}" href="{{ path('app_company_stats') }}">📊 Cégstatisztikák</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-2 d-none d-md-block sidebar px-0">
+            <div class="px-3 mb-4">
+                <h4 class="text-primary fw-bold">ReviewApp</h4>
+            </div>
+            <a href="{{ path('app_home') }}" class="{{ app.request.get('_route') == 'app_home' ? 'active' }}">🏠 Kezdőlap</a>
+            <a href="{{ path('app_review_index') }}" class="{{ app.request.get('_route') == 'app_review_index' ? 'active' }}">💬 Vélemények</a>
+            <a href="{{ path('app_company_stats') }}" class="{{ app.request.get('_route') == 'app_company_stats' ? 'active' }}">📊 Cégstatisztikák</a>
+        </nav>
+
+        <main class="col-md-10 ms-sm-auto main-content">
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show shadow-sm border-0" role="alert" style="border-radius: 12px;">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </main>
+    </div>
+</div>
+
+<script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('js/app.js') }}"></script>
+
+</body>
+</html>

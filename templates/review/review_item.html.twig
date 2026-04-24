@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vélemény részletei - {{ review.companyName }}{% endblock %}
+
+{% block body %}
+    <div class="mb-4">
+        <a href="{{ path('app_review_index') }}" class="text-decoration-none">← Vissza a listához</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-5">
+            <div class="d-flex align-items-center mb-4">
+                <img src="{{ review.gravatarUrl(38) }}"
+                     class="rounded-circle border border-2 border-white shadow-sm me-3">
+                <div>
+                    <h1 class="fw-bold mb-1">{{ review.companyName }}</h1>
+                    <p class="text-muted mb-0">Beküldte: {{ review.authorEmail }} • {{ review.createdAt|date('Y.m.d H:i') }}</p>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                {% for i in 1..5 %}
+                    <span class="rating-star fs-3">{{ i <= review.rating ? '★' : '☆' }}</span>
+                {% endfor %}
+                <span class="ms-2 fs-4 fw-bold">({{ review.rating }}/5)</span>
+            </div>
+
+            <div class="bg-light p-4 rounded border-start border-primary border-4">
+                <blockquote class="blockquote mb-0">
+                    <p class="fs-5 italic">"{{ review.reviewText }}"</p>
+                </blockquote>
+            </div>
+
+            {% if review.createdAt != review.updatedAt %}
+                <div class="mt-4">
+                    <small class="text-muted italic">Módosítva: {{ review.updatedAt|date('Y.m.d H:i') }}</small>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<div class="card shadow-sm border-0 overflow-hidden" style="border-radius: 16px;">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-white">
+            <tr>
+                <th class="ps-4 py-3 text-uppercase small fw-bold text-muted border-0">Ügyfél</th>
+                <th class="py-3 text-uppercase small fw-bold text-muted border-0">Cégnév</th>
+                <th class="py-3 text-uppercase small fw-bold text-muted border-0 text-center">Értékelés</th>
+                <th class="py-3 text-uppercase small fw-bold text-muted border-0">Vélemény kivonata</th>
+                <th class="pe-4 py-3 text-uppercase small fw-bold text-muted border-0 text-end">Dátum</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for review in reviews %}
+                <tr onclick="window.location='{{ path('app_review_show', {id: review.id}) }}'"
+                    style="cursor: pointer; transition: all 0.2s;"
+                    class="review-row">
+                    <td class="ps-4 py-3 border-top border-light">
+                        <div class="d-flex align-items-center">
+                            <img src="{{ review.gravatarUrl(38) }}"
+                                 class="rounded-circle border border-2 border-white shadow-sm me-3">
+                            <span class="small fw-medium text-dark">{{ review.authorEmail }}</span>
+                        </div>
+                    </td>
+                    <td class="py-3 border-top border-light">
+                        <a href="{{ path('app_company_reviews', {companyName: review.companyName}) }}"
+                           onclick="event.stopPropagation();"
+                           class="fw-bold text-primary link-underline link-underline-opacity-0 link-underline-opacity-100-hover"
+                           style="position: relative; z-index: 2;">
+                            {{ review.companyName }}
+                        </a>
+                    </td>
+                    <td class="py-3 border-top border-light text-center">
+                        <div class="d-flex justify-content-center gap-1">
+                            {% for i in 1..5 %}
+                                <span class="rating-star" style="font-size: 0.9rem;">{{ i <= review.rating ? '★' : '☆' }}</span>
+                            {% endfor %}
+                        </div>
+                    </td>
+                    <td class="py-3 border-top border-light">
+                            <span class="text-secondary small">
+                                {{ review.reviewText|length > 50 ? review.reviewText|slice(0, 50) ~ '...' : review.reviewText }}
+                            </span>
+                    </td>
+                    <td class="pe-4 py-3 border-top border-light text-end">
+                            <span class="badge bg-light text-dark fw-normal rounded-pill px-3">
+                                {{ review.createdAt|date('Y.m.d') }}
+                            </span>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="text-center py-5 text-muted">Nincs még vélemény.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

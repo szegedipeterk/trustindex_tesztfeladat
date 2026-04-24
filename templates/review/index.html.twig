@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vélemények listája{% endblock %}
+
+{% block body %}
+    <div class="mb-4 d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-bold">Ügyfélvélemények</h2>
+            <p class="text-muted small">Böngésszen a hitelesített vélemények között.</p>
+        </div>
+    </div>
+
+    {% include 'shared/_search.html.twig' with {
+        action: path('app_review_index'),
+        searchTerm: searchTerm,
+        placeholder: 'Cégnév keresése...',
+        buttonText: 'Keresés'
+    } %}
+
+    {% include 'review/partials/_reviews_table.html.twig' %}
+
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(reviews) }}
+    </div>
+
+{% endblock %}
