@@ -4,7 +4,7 @@ Ez egy **Symfony 7.4 alapú webalkalmazás**, amely cégek értékelésének kez
 
 ---
 
-## ⚙️ 1. Telepítés és indítás
+## ⚙️ Telepítés és indítás
 
 A projekt Docker környezetben fut.
 
@@ -19,8 +19,9 @@ docker compose up -d --build
 docker compose exec php composer install
 ```
 
-# 3. Adatbázis és séma létrehozása
+# 3. Adatbázis séma létrehozása és migráció
 ```bash
+docker compose exec php bin/console doctrine:database:create --if-not-exists
 docker compose exec php bin/console doctrine:migrations:migrate --no-interaction
 ```
 
@@ -31,7 +32,8 @@ http://localhost:8080/
 ```bash
 docker compose exec php bin/console app:generate-reviews {number}
 ```
-# 5. Teszt adatbázis és séma létrehozása
+
+# 5. Teszt adatbázis létrehozása
 ```bash
 docker compose exec php bin/console doctrine:database:create --env=test 
 docker compose exec php bin/console doctrine:migrations:migrate --no-interaction --env=test
